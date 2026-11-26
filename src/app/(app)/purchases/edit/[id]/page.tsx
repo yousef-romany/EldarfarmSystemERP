@@ -4,8 +4,8 @@ import EditPurchasePageClient from './page.client';
 import { notFound } from 'next/navigation';
 import { getPurchaseById } from '@/lib/actions/purchase.actions';
 
-export default async function EditPurchasePageContainer({ params }: { params: { id: string } }) {
-  const { id } = params;
+export default async function EditPurchasePageContainer({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   
   const [purchase, barns, livestockTypes, wallets] = await Promise.all([
     getPurchaseById(id),

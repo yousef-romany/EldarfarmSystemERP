@@ -17,10 +17,16 @@ export default async function UsersPage() {
   });
 
   // The permissions need to be parsed from string to JSON before being passed to the client component
-  const usersWithParsedPermissions = users.map(user => ({
-      ...user,
-      permissions: JSON.parse(user.permissions as string)
-  }));
+  // Never send password hashes to the client.
+  const usersWithParsedPermissions = users.map(({ password: _password, ...user }) => {
+      let permissions: unknown = null;
+      try {
+          permissions = user.permissions ? JSON.parse(user.permissions as string) : null;
+      } catch {
+          permissions = null;
+      }
+      return { ...user, role: user.role as 'ADMIN' | 'MANAGER' | 'STAFF', permissions };
+  });
 
   return (
     <>

@@ -73,7 +73,7 @@ export default function EditPurchasePageClient({ purchase, barns, livestockTypes
     const [registrationType, setRegistrationType] = useState(purchase.livestockData.isBatch ? 'batch' : 'individual');
     const [livestockTypeId, setLivestockTypeId] = useState(purchase.livestockData.livestockTypeId);
     const [barnId, setBarnId] = useState(purchase.livestockData.barnId);
-    const [payments, setPayments] = useState<Partial<PaymentState[]>>(purchase.payments.map(p => ({ id: p.id, walletId: p.walletId, amount: p.amount })));
+    const [payments, setPayments] = useState<Partial<PaymentState>[]>(purchase.payments.map(p => ({ id: p.id, walletId: p.walletId, amount: p.amount })));
     const [totalCost, setTotalCost] = useState(purchase.totalCost);
 
     const totalPaid = payments.reduce((acc, p) => acc + (p?.amount || 0), 0);
@@ -156,7 +156,7 @@ export default function EditPurchasePageClient({ purchase, barns, livestockTypes
                     {registrationType === 'individual' && (
                       <div className="grid gap-2">
                         <Label htmlFor="tagId">الرقم التعريفي</Label>
-                        <Input name="tagId" id="tagId" defaultValue={purchase.livestockData.tagId || ''} placeholder="e.g., COW-005" />
+                        <Input name="tagId" id="tagId" defaultValue={purchase.livestockData.tagId || ''} placeholder="مثال: COW-005" />
                       </div>
                     )}
                     <div className="grid gap-2">
@@ -169,7 +169,7 @@ export default function EditPurchasePageClient({ purchase, barns, livestockTypes
                     </div>
                     <div className="grid gap-2">
                         <Label htmlFor="breed">السلالة</Label>
-                        <Input name="breed" id="breed" defaultValue={purchase.livestockData.breed} placeholder="e.g., هولشتاين" required />
+                        <Input name="breed" id="breed" defaultValue={purchase.livestockData.breed} placeholder="مثال: هولشتاين" required />
                     </div>
                     {registrationType === 'batch' && (
                       <div className="grid gap-2">
@@ -183,7 +183,7 @@ export default function EditPurchasePageClient({ purchase, barns, livestockTypes
                     </div>
                      <div className="grid gap-2">
                         <Label htmlFor="age">العمر (أشهر)</Label>
-                        <Input name="age" id="age" type="number" defaultValue={purchase.livestockData.age} placeholder="e.g., 18" required />
+                        <Input name="age" id="age" type="number" defaultValue={purchase.livestockData.age} placeholder="مثال: 18" required />
                     </div>
                     <div className="grid gap-2">
                         <Label htmlFor="barnId">العنبر</Label>

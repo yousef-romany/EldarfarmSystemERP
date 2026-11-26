@@ -128,7 +128,7 @@ export async function createSale(prevState: SaleState, formData: FormData): Prom
       // 3. Create Log entry for draft creation
       await tx.log.create({
         data: {
-          userId: session.user.id,
+          userId: session.user!.id,
           action: 'CREATE',
           entityType: 'SALE_DRAFT',
           entityId: sale.id,
@@ -192,11 +192,11 @@ export async function confirmSale(prevState: ConfirmSaleState, formData: FormDat
         // This is a sale from a batch
         await tx.livestock.update({
           where: { id: sale.livestockId },
-          data: { quantity: { decrement: sale.quantitySold } }
+          data: { quantity: { decrement: sale.quantitySold ?? 1 } }
         });
         await tx.barn.update({
           where: { id: sale.livestock.barnId },
-          data: { currentOccupancy: { decrement: sale.quantitySold } }
+          data: { currentOccupancy: { decrement: sale.quantitySold ?? 1 } }
         });
 
       } else {
@@ -228,7 +228,7 @@ export async function confirmSale(prevState: ConfirmSaleState, formData: FormDat
       // Log the confirmation
       await tx.log.create({
         data: {
-          userId: session.user.id,
+          userId: session.user!.id,
           action: 'UPDATE',
           entityType: 'SALE',
           entityId: sale.id,
@@ -256,7 +256,7 @@ const settleSaleSchema = z.object({
 });
 
 type SettleSaleState = {
-  errors?: z.ZodError<typeof settleSaleSchema>['formErrors']['fieldErrors'];
+  errors?: z.inferFlattenedErrors<typeof settleSaleSchema>['fieldErrors'];
   message?: string | null;
   success?: boolean;
 }
@@ -352,7 +352,7 @@ export async function settleSale(saleId: string, prevState: SettleSaleState, for
       // 5. Log the settlement
       await tx.log.create({
         data: {
-          userId: session.user.id,
+          userId: session.user!.id,
           action: 'UPDATE',
           entityType: 'SALE',
           entityId: sale.id,
@@ -575,12 +575,12 @@ export async function deleteSale(id: string) {
                 // If it was a batch sale, increment the quantity back
                 await tx.livestock.update({
                     where: { id: sale.livestockId },
-                    data: { quantity: { increment: sale.quantitySold } }
+                    data: { quantity: { increment: sale.quantitySold ?? 1 } }
                 });
                 // Increment barn occupancy by the quantity sold
                  await tx.barn.update({
                     where: { id: sale.livestock.barnId },
-                    data: { currentOccupancy: { increment: sale.quantitySold } }
+                    data: { currentOccupancy: { increment: sale.quantitySold ?? 1 } }
                 });
 
               } else {
@@ -614,7 +614,7 @@ export async function deleteSale(id: string) {
             // Log the deletion
             await tx.log.create({
                 data: {
-                    userId: session.user.id,
+                    userId: session.user!.id,
                     action: 'DELETE',
                     entityType: 'SALE',
                     entityId: id,

@@ -21,6 +21,7 @@ type LivestockWithDetails = Omit<Livestock, 'weight' | 'cost'> & {
     cost: number;
     livestockType: LivestockType;
     barn: Barn;
+    vows?: { id: string }[];
 };
 
 
@@ -61,7 +62,14 @@ export default function LivestockClientPage({ initialLivestock }: LivestockClien
   };
   
   const handleDelete = async (id: string) => {
-      const result = await deleteLivestock(id);
+      let result: Awaited<ReturnType<typeof deleteLivestock>>;
+      try {
+        result = await deleteLivestock(id);
+      } catch (error) {
+        console.error(error);
+        toast({ title: 'خطأ', description: 'حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.', variant: 'destructive' });
+        return;
+      }
       if (result.success) {
           toast({ title: 'نجاح', description: result.message });
           setLivestockList(prev => prev.filter(l => l.id !== id));
@@ -73,7 +81,7 @@ export default function LivestockClientPage({ initialLivestock }: LivestockClien
   const isDeletable = (animal: LivestockWithDetails) => {
     // Only allow deleting livestock that was entered as opening balance (no purchase or vow link)
     // and is not currently involved in a sale.
-    return !animal.purchaseId && !animal.vowId && (animal.status === 'Available' || animal.status === 'Vowed');
+    return !animal.purchaseId && !(animal.vows && animal.vows.length > 0) && (animal.status === 'Available' || animal.status === 'Vowed');
   }
 
   return (

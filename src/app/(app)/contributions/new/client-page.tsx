@@ -88,11 +88,11 @@ export default function NewContributionForm({ wallets }: { wallets: (Omit<Wallet
             <div className="space-y-4">
               <div className="grid gap-2">
                 <Label htmlFor="donor-name">اسم المانح</Label>
-                <Input name="donorName" id="donor-name" placeholder="e.g., يوسف رومانى" required />
+                <Input name="donorName" id="donor-name" placeholder="مثال: يوسف رومانى" required />
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="description">الوصف</Label>
-                <Textarea name="description" id="description" placeholder="e.g., نذر بقيمة خروف, تبرع عام" required />
+                <Textarea name="description" id="description" placeholder="مثال: نذر بقيمة خروف, تبرع عام" required />
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="total-amount">المبلغ الإجمالي</Label>

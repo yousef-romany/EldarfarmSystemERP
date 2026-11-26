@@ -37,13 +37,13 @@ const updatePasswordSchema = z.object({
 
 
 type UserState = {
-  errors?: z.ZodError<typeof createUserSchema>['formErrors']['fieldErrors'];
+  errors?: z.inferFlattenedErrors<typeof createUserSchema>['fieldErrors'];
   message?: string | null;
   success?: boolean;
 }
 
 type UpdateUserState = {
-  errors?: z.ZodError<typeof updateUserSchema>['formErrors']['fieldErrors'];
+  errors?: z.inferFlattenedErrors<typeof updateUserSchema>['fieldErrors'];
   message?: string | null;
   success?: boolean;
 }

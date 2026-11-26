@@ -257,6 +257,7 @@ describe('Livestock Actions', () => {
         purchaseId: null,
         vowId: null,
         sales: [],
+        vows: [],
       }
 
       prismaMock.livestock.findUnique.mockResolvedValue(mockLivestock as any)
@@ -288,6 +289,7 @@ describe('Livestock Actions', () => {
         purchaseId: 'purchase-1',
         vowId: null,
         sales: [],
+        vows: [],
       }
 
       prismaMock.livestock.findUnique.mockResolvedValue(mockLivestock as any)
@@ -306,6 +308,7 @@ describe('Livestock Actions', () => {
         purchaseId: null,
         vowId: null,
         sales: [{ id: 'sale-1' }],
+        vows: [],
       }
 
       prismaMock.livestock.findUnique.mockResolvedValue(mockLivestock as any)

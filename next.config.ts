@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
     ],
   },
   // Performance optimizations
+  swcMinify: true,
   compress: true,
   poweredByHeader: false,
   // Optimize production builds

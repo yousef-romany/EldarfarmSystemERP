@@ -112,7 +112,14 @@ export default function SalesPageClient({ wallets }: { wallets: Wallet[]}) {
   };
   
   const handleDelete = async (id: string) => {
-    const result = await deleteSale(id);
+    let result: Awaited<ReturnType<typeof deleteSale>>;
+    try {
+      result = await deleteSale(id);
+    } catch (error) {
+      console.error(error);
+      toast({ title: 'خطأ', description: 'حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.', variant: 'destructive' });
+      return;
+    }
     if (result.success) {
       toast({ title: 'نجاح', description: result.message });
       mutate();

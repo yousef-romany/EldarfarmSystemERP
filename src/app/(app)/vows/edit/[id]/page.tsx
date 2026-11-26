@@ -4,8 +4,8 @@ import EditVowPageClient from './page.client';
 import { notFound } from 'next/navigation';
 import { getVowById } from '@/lib/actions/vow.actions';
 
-export default async function EditVowPage({ params }: { params: { id: string } }) {
-  const { id } = params;
+export default async function EditVowPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   
   const [vowData, barnsData, livestockTypesData] = await Promise.all([
     getVowById(id),

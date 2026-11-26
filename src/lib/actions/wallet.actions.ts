@@ -25,7 +25,7 @@ type WalletState = {
   success?: boolean;
 }
 
-export async function createWallet(prevState: WalletState, formData: FormData) {
+export async function createWallet(prevState: WalletState, formData: FormData): Promise<WalletState> {
   const session = await getSession();
   if (!session.isLoggedIn || !session.user) {
     redirect('/login');
@@ -83,7 +83,7 @@ export async function createWallet(prevState: WalletState, formData: FormData) {
 }
 
 
-export async function updateWallet(id: string, prevState: WalletState, formData: FormData) {
+export async function updateWallet(id: string, prevState: WalletState, formData: FormData): Promise<WalletState> {
     const session = await getSession();
     if (!session.isLoggedIn || !session.user) {
         redirect('/login');

@@ -72,7 +72,7 @@ export default function EditLivestockClientPage({ livestock, barns, livestockTyp
               </div>
                <div className="grid gap-2">
                 <Label htmlFor="estimatedCost">التكلفة (ج.م)</Label>
-                <Input id="estimatedCost" name="cost" type="number" step="any" placeholder="e.g., 15000" required defaultValue={livestock.cost} />
+                <Input id="estimatedCost" name="cost" type="number" step="any" placeholder="مثال: 15000" required defaultValue={livestock.cost} />
                  {state?.errors?.cost && <p className="text-xs text-red-500">{state.errors.cost[0]}</p>}
               </div>
             </div>
@@ -95,7 +95,7 @@ export default function EditLivestockClientPage({ livestock, barns, livestockTyp
               {registrationType === 'individual' && (
                 <div className="grid gap-2">
                   <Label htmlFor="tagId">الرقم التعريفي</Label>
-                  <Input id="tagId" name="tagId" defaultValue={livestock.tagId || ''} placeholder="e.g., COW-004" />
+                  <Input id="tagId" name="tagId" defaultValue={livestock.tagId || ''} placeholder="مثال: COW-004" />
                    {state?.errors?.tagId && <p className="text-xs text-red-500">{state.errors.tagId[0]}</p>}
                 </div>
               )}
@@ -116,13 +116,13 @@ export default function EditLivestockClientPage({ livestock, barns, livestockTyp
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="breed">السلالة</Label>
-                <Input id="breed" name="breed" defaultValue={livestock.breed || ''} placeholder="e.g., هولشتاين, ساسو" />
+                <Input id="breed" name="breed" defaultValue={livestock.breed || ''} placeholder="مثال: هولشتاين, ساسو" />
                  {state?.errors?.breed && <p className="text-xs text-red-500">{state.errors.breed[0]}</p>}
               </div>
               {registrationType === 'batch' && (
                 <div className="grid gap-2">
                   <Label htmlFor="quantity">الكمية</Label>
-                  <Input id="quantity" name="quantity" type="number" defaultValue={livestock.quantity || undefined} placeholder="e.g., 50" required />
+                  <Input id="quantity" name="quantity" type="number" defaultValue={livestock.quantity || undefined} placeholder="مثال: 50" required />
                    {state?.errors?.quantity && <p className="text-xs text-red-500">{state.errors.quantity[0]}</p>}
                 </div>
               )}
@@ -133,7 +133,7 @@ export default function EditLivestockClientPage({ livestock, barns, livestockTyp
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="age">العمر الحالي (أشهر)</Label>
-                <Input id="age" name="age" type="number" defaultValue={livestock.age} placeholder="e.g., 18" required />
+                <Input id="age" name="age" type="number" defaultValue={livestock.age} placeholder="مثال: 18" required />
                  {state?.errors?.age && <p className="text-xs text-red-500">{state.errors.age[0]}</p>}
               </div>
               <div className="grid gap-2">

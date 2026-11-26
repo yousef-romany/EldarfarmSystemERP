@@ -13,7 +13,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { createUser, updateUser, deleteUser, updateUserPermissions } from '@/lib/actions/user.actions';
-import type { SessionUser } from '@/lib/types';
+import type { SessionUser, UserPermissions } from '@/lib/types';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import { useSession } from '@/components/session-provider';
@@ -55,7 +55,7 @@ export default function UsersClientPage({ users }: { users: UserWithParsedPermis
   
   // Form states
   const [createState, createFormAction] = useActionState(createUser, { message: null, errors: {}, success: false });
-  const updateUserWithId = selectedUser ? updateUser.bind(null, selectedUser.id) : async () => {};
+  const updateUserWithId = selectedUser ? updateUser.bind(null, selectedUser.id) : async (prevState: any) => prevState;
   const [updateState, updateFormAction] = useActionState(updateUserWithId, { message: null, errors: {}, success: false });
 
   // Handle create user feedback
@@ -94,7 +94,14 @@ export default function UsersClientPage({ users }: { users: UserWithParsedPermis
   };
 
   const handleDeleteClick = async (id: string) => {
-    const result = await deleteUser(id);
+    let result: Awaited<ReturnType<typeof deleteUser>>;
+    try {
+      result = await deleteUser(id);
+    } catch (error) {
+      console.error(error);
+      toast({ title: 'خطأ', description: 'حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.', variant: 'destructive' });
+      return;
+    }
     if (result?.success) {
       toast({ title: 'نجاح', description: result.message });
     } else if (result?.message && !result.success) {
@@ -102,7 +109,7 @@ export default function UsersClientPage({ users }: { users: UserWithParsedPermis
     }
   };
   
-  const handlePermissionChange = (category: string, type: 'view' | 'add' | 'edit' | 'delete', value: boolean) => {
+  const handlePermissionChange = (category: keyof UserPermissions, type: 'view' | 'add' | 'edit' | 'delete', value: boolean) => {
     setCurrentPermissions(prev => ({
       ...prev,
       [category]: {
@@ -117,7 +124,21 @@ export default function UsersClientPage({ users }: { users: UserWithParsedPermis
     const formData = new FormData();
     formData.append('permissions', JSON.stringify(currentPermissions));
     
-    const result = await updateUserPermissions(selectedUser.id, formData);
+    let result: Awaited<ReturnType<typeof updateUserPermissions>>;
+    
+    try {
+    
+      result = await updateUserPermissions(selectedUser.id, formData);
+    
+    } catch (error) {
+    
+      console.error(error);
+    
+      toast({ title: 'خطأ', description: 'حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.', variant: 'destructive' });
+    
+      return;
+    
+    }
      if (result?.success) {
       toast({ title: 'نجاح', description: result.message });
       setIsPermissionsDialogOpen(false);
@@ -331,10 +352,10 @@ export default function UsersClientPage({ users }: { users: UserWithParsedPermis
                         {Object.entries(currentPermissions).map(([category, perms]) => (
                             <TableRow key={category}>
                                 <TableCell className="font-medium">{permissionLabels[category] || category}</TableCell>
-                                <TableCell className="text-center"><Switch checked={perms.view} onCheckedChange={(val) => handlePermissionChange(category, 'view', val)} /></TableCell>
-                                <TableCell className="text-center"><Switch checked={perms.add} onCheckedChange={(val) => handlePermissionChange(category, 'add', val)} /></TableCell>
-                                <TableCell className="text-center"><Switch checked={perms.edit} onCheckedChange={(val) => handlePermissionChange(category, 'edit', val)} /></TableCell>
-                                <TableCell className="text-center"><Switch checked={perms.delete} onCheckedChange={(val) => handlePermissionChange(category, 'delete', val)} /></TableCell>
+                                <TableCell className="text-center"><Switch checked={perms.view} onCheckedChange={(val) => handlePermissionChange(category as keyof UserPermissions, 'view', val)} /></TableCell>
+                                <TableCell className="text-center"><Switch checked={perms.add} onCheckedChange={(val) => handlePermissionChange(category as keyof UserPermissions, 'add', val)} /></TableCell>
+                                <TableCell className="text-center"><Switch checked={perms.edit} onCheckedChange={(val) => handlePermissionChange(category as keyof UserPermissions, 'edit', val)} /></TableCell>
+                                <TableCell className="text-center"><Switch checked={perms.delete} onCheckedChange={(val) => handlePermissionChange(category as keyof UserPermissions, 'delete', val)} /></TableCell>
                             </TableRow>
                         ))}
                     </TableBody>

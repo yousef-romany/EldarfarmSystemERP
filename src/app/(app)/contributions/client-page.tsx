@@ -25,7 +25,14 @@ export default function ContributionsClientPage({ contributions }: { contributio
   };
 
   const handleDelete = async (id: string) => {
-    const result = await deleteContribution(id);
+    let result: Awaited<ReturnType<typeof deleteContribution>>;
+    try {
+      result = await deleteContribution(id);
+    } catch (error) {
+      console.error(error);
+      toast({ title: 'خطأ', description: 'حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.', variant: 'destructive' });
+      return;
+    }
     if (result.success) {
       toast({
         title: "نجاح",

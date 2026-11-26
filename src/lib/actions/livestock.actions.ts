@@ -41,7 +41,7 @@ const livestockSchema = z.object({
 });
 
 export type LivestockState = {
-  errors?: z.ZodError<typeof livestockSchema>['formErrors']['fieldErrors'];
+  errors?: z.inferFlattenedErrors<typeof livestockSchema>['fieldErrors'];
   message?: string | null;
   success?: boolean;
 }
@@ -162,14 +162,14 @@ export async function deleteLivestock(livestockId: string) {
     try {
         const livestockToDelete = await prisma.livestock.findUnique({
             where: { id: livestockId },
-            include: { sales: true }
+            include: { sales: true, vows: { select: { id: true } } }
         });
         if (!livestockToDelete) {
             return { message: 'الماشية غير موجودة.', success: false };
         }
         
         // This action is only for opening balance livestock, which should have no purchase or vow.
-        if (livestockToDelete.purchaseId || livestockToDelete.vowId) {
+        if (livestockToDelete.purchaseId || livestockToDelete.vows.length > 0) {
             return { message: 'لا يمكن حذف الماشية من هنا، يجب حذفها من سجل الشراء أو النذر الأصلي.', success: false };
         }
 

@@ -1,9 +1,15 @@
 
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { getSession } from '@/lib/session';
 import { PerformanceMonitor } from '@/lib/performance';
 
 export async function GET(request: Request) {
+  const session = await getSession();
+  if (!session.isLoggedIn) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   const endTimer = PerformanceMonitor.startTimer('api:livestock:list');
   
   const { searchParams } = new URL(request.url);

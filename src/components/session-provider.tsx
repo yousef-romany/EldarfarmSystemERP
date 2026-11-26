@@ -22,12 +22,12 @@ export default function SessionProvider({
   value,
 }: {
   children: React.ReactNode;
-  value: SessionData;
+  value: { isLoggedIn?: boolean; user?: SessionData['user'] | null };
 }) {
   return (
     <SessionContext.Provider
       value={{
-        isLoggedIn: value.isLoggedIn,
+        isLoggedIn: value.isLoggedIn ?? false,
         user: value.user ?? null,
       }}
     >

@@ -3,10 +3,16 @@
 
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { getSession } from '@/lib/session';
 import { startOfDay, endOfDay } from 'date-fns';
 import { PerformanceMonitor } from '@/lib/performance';
 
 export async function GET(request: Request) {
+  const session = await getSession();
+  if (!session.isLoggedIn) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   const endTimer = PerformanceMonitor.startTimer('api:reports:daily');
   
   try {

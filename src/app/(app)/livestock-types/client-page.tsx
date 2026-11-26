@@ -37,7 +37,7 @@ export function LivestockTypesClient({ types }: { types: LivestockType[] }) {
 
   const [createState, createFormAction] = useActionState(createLivestockType, { message: null, errors: {}, success: false });
 
-  const updateTypeWithId = selectedType ? updateLivestockType.bind(null, selectedType.id) : async () => {};
+  const updateTypeWithId = selectedType ? updateLivestockType.bind(null, selectedType.id) : async (prevState: any) => prevState;
   const [updateState, updateFormAction] = useActionState(updateTypeWithId, { message: null, errors: {}, success: false });
   
 
@@ -80,7 +80,14 @@ export function LivestockTypesClient({ types }: { types: LivestockType[] }) {
   };
   
   const handleDeleteClick = async (id: string) => {
-    const result = await deleteLivestockType(id);
+    let result: Awaited<ReturnType<typeof deleteLivestockType>>;
+    try {
+      result = await deleteLivestockType(id);
+    } catch (error) {
+      console.error(error);
+      toast({ title: 'خطأ', description: 'حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.', variant: 'destructive' });
+      return;
+    }
      if (result?.success) {
       toast({
         title: 'نجاح',
@@ -183,7 +190,7 @@ export function LivestockTypesClient({ types }: { types: LivestockType[] }) {
                     <Label htmlFor="type-name" className="text-right">
                         اسم النوع
                     </Label>
-                    <Input id="type-name" name="name" placeholder="e.g., جمال" className="col-span-3" />
+                    <Input id="type-name" name="name" placeholder="مثال: جمال" className="col-span-3" />
                     </div>
                      {createState?.errors?.name && <p className="col-span-4 text-xs text-red-500">{createState.errors.name[0]}</p>}
                 </div>

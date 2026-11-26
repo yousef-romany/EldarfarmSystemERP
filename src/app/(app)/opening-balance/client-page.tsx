@@ -66,7 +66,7 @@ export default function OpeningBalanceClientPage({ barns, livestockTypes }: { ba
               </div>
                <div className="grid gap-2">
                 <Label htmlFor="estimatedCost">التكلفة التقديرية للرأس (ج.م)</Label>
-                <Input id="estimatedCost" name="estimatedCost" type="number" step="any" placeholder="e.g., 15000" required defaultValue="0" />
+                <Input id="estimatedCost" name="estimatedCost" type="number" step="any" placeholder="مثال: 15000" required defaultValue="0" />
                  {createState?.errors?.estimatedCost && <p className="text-xs text-red-500">{createState.errors.estimatedCost[0]}</p>}
               </div>
             </div>
@@ -89,7 +89,7 @@ export default function OpeningBalanceClientPage({ barns, livestockTypes }: { ba
               {registrationType === 'individual' && (
                 <div className="grid gap-2">
                   <Label htmlFor="tagId">الرقم التعريفي</Label>
-                  <Input id="tagId" name="tagId" placeholder="e.g., COW-004" />
+                  <Input id="tagId" name="tagId" placeholder="مثال: COW-004" />
                    {createState?.errors?.tagId && <p className="text-xs text-red-500">{createState.errors.tagId[0]}</p>}
                 </div>
               )}
@@ -110,13 +110,13 @@ export default function OpeningBalanceClientPage({ barns, livestockTypes }: { ba
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="breed">السلالة</Label>
-                <Input id="breed" name="breed" placeholder="e.g., هولشتاين, ساسو" />
+                <Input id="breed" name="breed" placeholder="مثال: هولشتاين, ساسو" />
                  {createState?.errors?.breed && <p className="text-xs text-red-500">{createState.errors.breed[0]}</p>}
               </div>
               {registrationType === 'batch' && (
                 <div className="grid gap-2">
                   <Label htmlFor="quantity">الكمية</Label>
-                  <Input id="quantity" name="quantity" type="number" placeholder="e.g., 50" required />
+                  <Input id="quantity" name="quantity" type="number" placeholder="مثال: 50" required />
                    {createState?.errors?.quantity && <p className="text-xs text-red-500">{createState.errors.quantity[0]}</p>}
                 </div>
               )}
@@ -127,7 +127,7 @@ export default function OpeningBalanceClientPage({ barns, livestockTypes }: { ba
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="age">العمر الحالي (أشهر)</Label>
-                <Input id="age" name="age" type="number" placeholder="e.g., 18" required />
+                <Input id="age" name="age" type="number" placeholder="مثال: 18" required />
                  {createState?.errors?.age && <p className="text-xs text-red-500">{createState.errors.age[0]}</p>}
               </div>
               <div className="grid gap-2">

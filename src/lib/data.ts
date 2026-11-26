@@ -1,6 +1,6 @@
 
 
-import type { UserPermissions } from './types';
+import type { Permission, UserPermissions } from './types';
 import type { Prisma } from '@prisma/client'
 
 const allPermissions: Permission = { view: true, add: true, edit: true, delete: true, confirm: true };

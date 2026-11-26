@@ -5,7 +5,8 @@ import { redirect } from 'next/navigation';
 import { getFullSession, loginAction, logoutAction } from '@/lib/session';
 import { prisma } from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
-import type { UserPermissions } from '../types';
+import type { SessionUser, UserPermissions } from '../types';
+import { getDefaultPermissions } from '@/lib/permissions';
 
 // Define the order of pages to check for redirection after login.
 const orderedRedirects: (keyof UserPermissions)[] = [
@@ -49,30 +50,49 @@ const permissionToPathMap: Record<string, string> = {
 
 
 export async function login(prevState: string | undefined, formData: FormData) {
-  const { username, password } = Object.fromEntries(formData);
+  const username = String(formData.get('username') ?? '').trim();
+  const password = String(formData.get('password') ?? '');
 
-  // This is where you would validate the user's credentials
-  const user = await prisma.user.findUnique({
-    where: { username: username.toString() },
-  });
-
-  if (!user || user.password !== password) {
-    return 'اسم المستخدم أو كلمة المرور غير صحيحة.';
+  if (!username || !password) {
+    return 'يرجى إدخال اسم المستخدم وكلمة المرور.';
   }
 
-  // --- Store only user ID in session ---
-  await loginAction({
+  let targetPath = '/forbidden';
+  try {
+    const user = await prisma.user.findUnique({ where: { username } });
+
+    if (!user || user.password !== password) {
+      return 'اسم المستخدم أو كلمة المرور غير صحيحة.';
+    }
+
+    // Merge role defaults with any custom permissions (same logic as getFullSession).
+    let customPermissions: Partial<UserPermissions> = {};
+    try {
+      customPermissions = user.permissions ? JSON.parse(user.permissions as string) : {};
+    } catch {
+      customPermissions = {};
+    }
+    const userPermissions = {
+      ...getDefaultPermissions(user.role as SessionUser['role']),
+      ...customPermissions,
+    } as UserPermissions;
+
+    await loginAction({
       id: user.id,
       username: user.username,
-      role: user.role as any,
-      permissions: JSON.parse(user.permissions as string)
-  });
-  
-  // --- Smart Redirect Logic ---
-  const userPermissions = JSON.parse(user.permissions as string) as UserPermissions;
-  const redirectTo = orderedRedirects.find(key => userPermissions[key]?.view) || null;
-  const targetPath = redirectTo ? permissionToPathMap[redirectTo] : '/forbidden';
+      role: user.role as SessionUser['role'],
+      permissions: userPermissions,
+    });
 
+    // --- Smart Redirect Logic ---
+    const redirectTo = orderedRedirects.find(key => userPermissions[key]?.view) || null;
+    targetPath = redirectTo ? permissionToPathMap[redirectTo] : '/forbidden';
+  } catch (error) {
+    console.error('Login failed:', error);
+    return 'تعذر تسجيل الدخول حاليًا. تأكد من الاتصال بقاعدة البيانات وحاول مرة أخرى.';
+  }
+
+  // redirect() must stay outside try/catch because it works by throwing.
   revalidatePath('/', 'layout');
   redirect(targetPath);
 }

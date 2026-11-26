@@ -38,7 +38,7 @@ export default function WalletsClientPage({ wallets }: { wallets: Wallet[] }) {
 
   const [createState, createFormAction] = useActionState(createWallet, { message: null, errors: {}, success: false });
 
-  const updateWalletWithId = selectedWallet ? updateWallet.bind(null, selectedWallet.id) : async () => {};
+  const updateWalletWithId = selectedWallet ? updateWallet.bind(null, selectedWallet.id) : async (prevState: any) => prevState;
   const [updateState, updateFormAction] = useActionState(updateWalletWithId, { message: null, errors: {}, success: false });
   
 
@@ -81,7 +81,14 @@ export default function WalletsClientPage({ wallets }: { wallets: Wallet[] }) {
   };
   
   const handleDeleteClick = async (id: string) => {
-    const result = await deleteWallet(id);
+    let result: Awaited<ReturnType<typeof deleteWallet>>;
+    try {
+      result = await deleteWallet(id);
+    } catch (error) {
+      console.error(error);
+      toast({ title: 'خطأ', description: 'حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.', variant: 'destructive' });
+      return;
+    }
      if (result?.success) {
       toast({
         title: 'نجاح',
@@ -191,12 +198,12 @@ export default function WalletsClientPage({ wallets }: { wallets: Wallet[] }) {
                 <div className="grid gap-4 py-4">
                     <div className="grid gap-2">
                         <Label htmlFor="wallet-name">اسم المحفظة</Label>
-                        <Input id="wallet-name" name="name" placeholder="e.g., خزينة الدير الرئيسية" />
+                        <Input id="wallet-name" name="name" placeholder="مثال: خزينة الدير الرئيسية" />
                         {createState?.errors?.name && <p className="text-xs text-red-500">{createState.errors.name[0]}</p>}
                     </div>
                     <div className="grid gap-2">
                         <Label htmlFor="wallet-balance">الرصيد الافتتاحي</Label>
-                        <Input id="wallet-balance" name="balance" type="number" placeholder="e.g., 10000" defaultValue={0} />
+                        <Input id="wallet-balance" name="balance" type="number" placeholder="مثال: 10000" defaultValue={0} />
                         {createState?.errors?.balance && <p className="text-xs text-red-500">{createState.errors.balance[0]}</p>}
                     </div>
                      <div className="grid gap-2">

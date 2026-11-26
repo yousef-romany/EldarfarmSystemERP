@@ -134,7 +134,14 @@ export default function ExpensesClientPage({ expenses, wallets, totalExpenses }:
   };
   
   const handleDelete = async (id: string) => {
-    const result = await deleteExpense(id);
+    let result: Awaited<ReturnType<typeof deleteExpense>>;
+    try {
+      result = await deleteExpense(id);
+    } catch (error) {
+      console.error(error);
+      toast({ title: 'خطأ', description: 'حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.', variant: 'destructive' });
+      return;
+    }
     if (result.success) {
       toast({
         title: "نجاح",
@@ -353,7 +360,7 @@ export default function ExpensesClientPage({ expenses, wallets, totalExpenses }:
               </div>
                <div className="grid gap-2">
                   <Label htmlFor="expense-description">الوصف</Label>
-                  <Input id="expense-description" name="description" placeholder="e.g., شراء علف ذرة, تحصينات دورية" />
+                  <Input id="expense-description" name="description" placeholder="مثال: شراء علف ذرة, تحصينات دورية" />
                    {createState?.errors?.description && <p className="col-span-4 text-xs text-red-500">{createState.errors.description[0]}</p>}
               </div>
                <div className="grid gap-2">

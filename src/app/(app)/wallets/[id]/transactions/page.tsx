@@ -11,8 +11,8 @@ import { ArrowUpCircle, ArrowDownCircle } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 
-export default async function WalletTransactionsPage({ params }: { params: { id: string } }) {
-  const walletId = params.id;
+export default async function WalletTransactionsPage({ params }: { params: Promise<{ id: string }> }) {
+  const walletId = (await params).id;
 
   const wallet = await prisma.wallet.findUnique({
     where: { id: walletId },

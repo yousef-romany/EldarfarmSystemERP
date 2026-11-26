@@ -35,8 +35,16 @@ export default function SettlementPage() {
     const reportUrl = `/settlement/report?date=${format(date, 'yyyy-MM-dd')}`;
     window.open(reportUrl, '_blank');
 
-    const result = await settleDay();
+    let result: Awaited<ReturnType<typeof settleDay>>;
 
+    try {
+      result = await settleDay();
+    } catch (error) {
+      console.error(error);
+      setIsSettling(false);
+      toast({ title: 'خطأ', description: 'حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.', variant: 'destructive' });
+      return;
+    }
     if (result.success) {
       toast({
         title: 'نجاح',

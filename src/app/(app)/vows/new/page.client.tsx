@@ -58,12 +58,12 @@ export default function NewVowPageClient({ barns, livestockTypes }: { barns: Bar
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="grid gap-2">
                 <Label htmlFor="donor-name">اسم الناذر</Label>
-                <Input id="donor-name" name="donorName" placeholder="e.g., يوسف نادر" required />
+                <Input id="donor-name" name="donorName" placeholder="مثال: يوسف نادر" required />
                 {createState?.errors?.donorName && <p className="text-xs text-red-500">{createState.errors.donorName[0]}</p>}
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="receipt-id">رقم الإيصال (اختياري)</Label>
-                <Input id="receipt-id" name="receiptId" placeholder="e.g., 2024-00123" />
+                <Input id="receipt-id" name="receiptId" placeholder="مثال: 2024-00123" />
               </div>
             </div>
 
@@ -85,7 +85,7 @@ export default function NewVowPageClient({ barns, livestockTypes }: { barns: Bar
               {registrationType === 'individual' && (
                 <div className="grid gap-2">
                   <Label htmlFor="tagId">الرقم التعريفي</Label>
-                  <Input id="tagId" name="tagId" placeholder="e.g., COW-004" />
+                  <Input id="tagId" name="tagId" placeholder="مثال: COW-004" />
                 </div>
               )}
               <div className="grid gap-2">
@@ -105,13 +105,13 @@ export default function NewVowPageClient({ barns, livestockTypes }: { barns: Bar
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="breed">السلالة</Label>
-                <Input id="breed" name="breed" placeholder="e.g., هولشتاين, ساسو" />
+                <Input id="breed" name="breed" placeholder="مثال: هولشتاين, ساسو" />
                  {createState?.errors?.breed && <p className="text-xs text-red-500">{createState.errors.breed[0]}</p>}
               </div>
               {registrationType === 'batch' && (
                 <div className="grid gap-2">
                   <Label htmlFor="quantity">الكمية</Label>
-                  <Input id="quantity" name="quantity" type="number" placeholder="e.g., 500" required />
+                  <Input id="quantity" name="quantity" type="number" placeholder="مثال: 500" required />
                    {createState?.errors?.quantity && <p className="text-xs text-red-500">{createState.errors.quantity[0]}</p>}
                 </div>
               )}
@@ -122,7 +122,7 @@ export default function NewVowPageClient({ barns, livestockTypes }: { barns: Bar
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="age">العمر عند الاستلام (أشهر)</Label>
-                <Input id="age" name="age" type="number" placeholder="e.g., 18" required />
+                <Input id="age" name="age" type="number" placeholder="مثال: 18" required />
                  {createState?.errors?.age && <p className="text-xs text-red-500">{createState.errors.age[0]}</p>}
               </div>
               <div className="grid gap-2">

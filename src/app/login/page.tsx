@@ -1,5 +1,4 @@
 'use client';
-import Link from 'next/link';
 import { useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { Button } from '@/components/ui/button';
@@ -39,18 +38,12 @@ export default function LoginPage() {
           <form action={dispatch} className="grid gap-4">
             <div className="grid gap-2">
               <Label htmlFor="username">اسم المستخدم</Label>
-              <Input id="username" name="username" placeholder="e.g., admin" required />
+              <Input id="username" name="username" autoComplete="username" autoFocus required />
             </div>
             <div className="grid gap-2">
-              <div className="flex items-center">
-                <Label htmlFor="password">كلمة المرور</Label>
-                <Link href="#" className="ml-auto inline-block text-sm underline">
-                  نسيت كلمة المرور؟
-                </Link>
-              </div>
-              <Input id="password" name="password" type="password" required />
+              <Label htmlFor="password">كلمة المرور</Label>
+              <Input id="password" name="password" type="password" autoComplete="current-password" required />
             </div>
-            <SubmitButton />
              {errorMessage && (
                 <Alert variant="destructive">
                     <AlertTriangle className="h-4 w-4" />
@@ -60,6 +53,7 @@ export default function LoginPage() {
                     </AlertDescription>
                 </Alert>
              )}
+            <SubmitButton />
           </form>
         </CardContent>
       </Card>

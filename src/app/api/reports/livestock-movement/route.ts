@@ -1,9 +1,15 @@
 
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { getSession } from '@/lib/session';
 import { startOfDay, endOfDay } from 'date-fns';
 
 export async function GET(request: Request) {
+  const session = await getSession();
+  if (!session.isLoggedIn) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   try {
     const { searchParams } = new URL(request.url);
     const dateParam = searchParams.get('date');
@@ -31,12 +37,12 @@ export async function GET(request: Request) {
     });
 
     const entries = [
-        ...purchases.map(p => ({
+        ...purchases.filter(p => p.livestock).map(p => ({
             source: 'شراء',
-            tagId: p.livestock.tagId,
-            isBatch: p.livestock.isBatch,
-            quantity: p.livestock.quantity,
-            type: p.livestock.livestockType.name,
+            tagId: p.livestock!.tagId,
+            isBatch: p.livestock!.isBatch,
+            quantity: p.livestock!.quantity,
+            type: p.livestock!.livestockType.name,
             details: p.supplier || 'غير محدد'
         })),
         ...vows.map(v => ({

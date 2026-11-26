@@ -4,7 +4,8 @@ import EditSalePageClient from './page.client';
 import { notFound } from 'next/navigation';
 import { getSaleById } from '@/lib/actions/sale.actions';
 
-export default async function EditSalePageContainer({ params: { id } }: { params: { id: string } }) {
+export default async function EditSalePageContainer({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   
   const [sale, wallets] = await Promise.all([
     getSaleById(id),

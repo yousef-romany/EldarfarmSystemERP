@@ -23,7 +23,7 @@ const contributionSchema = z.object({
 });
 
 type ContributionState = {
-  errors?: z.ZodError<typeof contributionSchema>['formErrors']['fieldErrors'];
+  errors?: z.inferFlattenedErrors<typeof contributionSchema>['fieldErrors'];
   message?: string | null;
   success?: boolean;
 }
@@ -101,7 +101,7 @@ export async function createContribution(prevState: ContributionState, formData:
       // 4. Create Log entry
       await tx.log.create({
         data: {
-          userId: session.user.id,
+          userId: session.user!.id,
           action: 'CREATE',
           entityType: 'CONTRIBUTION',
           entityId: contribution.id,
@@ -244,7 +244,7 @@ export async function updateContribution(contributionId: string, prevState: Cont
             // 6. Log the update
             await tx.log.create({
                 data: {
-                    userId: session.user.id,
+                    userId: session.user!.id,
                     action: 'UPDATE',
                     entityType: 'CONTRIBUTION',
                     entityId: contributionId,
@@ -303,7 +303,7 @@ export async function deleteContribution(id: string) {
             // Log the deletion
             await tx.log.create({
                 data: {
-                    userId: session.user.id,
+                    userId: session.user!.id,
                     action: 'DELETE',
                     entityType: 'CONTRIBUTION',
                     entityId: id,

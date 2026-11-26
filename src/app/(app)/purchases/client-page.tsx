@@ -351,7 +351,7 @@ export default function PurchasesPageClient({ barns, livestockTypes, wallets }: 
                         {registrationType === 'individual' && (
                           <div className="grid gap-2">
                             <Label htmlFor="tagId">الرقم التعريفي</Label>
-                            <Input name="tagId" id="tagId" placeholder="e.g., COW-005" />
+                            <Input name="tagId" id="tagId" placeholder="مثال: COW-005" />
                           </div>
                         )}
                         <div className="grid gap-2">
@@ -364,7 +364,7 @@ export default function PurchasesPageClient({ barns, livestockTypes, wallets }: 
                         </div>
                         <div className="grid gap-2">
                             <Label htmlFor="breed">السلالة</Label>
-                            <Input name="breed" id="breed" placeholder="e.g., هولشتاين" required />
+                            <Input name="breed" id="breed" placeholder="مثال: هولشتاين" required />
                         </div>
                         {registrationType === 'batch' && (
                           <div className="grid gap-2">
@@ -378,7 +378,7 @@ export default function PurchasesPageClient({ barns, livestockTypes, wallets }: 
                         </div>
                          <div className="grid gap-2">
                             <Label htmlFor="age">العمر (أشهر)</Label>
-                            <Input name="age" id="age" type="number" placeholder="e.g., 18" required />
+                            <Input name="age" id="age" type="number" placeholder="مثال: 18" required />
                         </div>
                         <div className="grid gap-2">
                             <Label htmlFor="barnId">العنبر</Label>

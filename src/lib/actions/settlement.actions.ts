@@ -39,7 +39,7 @@ export async function settleDay(): Promise<SettlementState> {
       // 2. Create a settlement record
       const settlement = await tx.settlement.create({
         data: {
-          settledById: session.user.id,
+          settledById: session.user!.id,
           amount: totalToSettle,
           details: wallets.map(w => ({ name: w.name, balance: w.balance })),
         },
@@ -55,7 +55,7 @@ export async function settleDay(): Promise<SettlementState> {
       // 4. Log the settlement action
       await tx.log.create({
         data: {
-          userId: session.user.id,
+          userId: session.user!.id,
           action: 'CREATE',
           entityType: 'SETTLEMENT',
           entityId: settlement.id,

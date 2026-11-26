@@ -11,6 +11,10 @@ jest.mock('@/lib/prisma', () => ({
   },
 }))
 
+jest.mock('@/lib/session', () => ({
+  getSession: jest.fn(async () => ({ isLoggedIn: true })),
+}))
+
 // Mock NextResponse
 jest.mock('next/server', () => ({
   NextResponse: {

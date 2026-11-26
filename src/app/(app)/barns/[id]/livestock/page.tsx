@@ -14,8 +14,8 @@ type LivestockWithDetails = Livestock & {
   livestockType: LivestockType;
 };
 
-export default async function BarnLivestockPage({ params }: { params: { id: string } }) {
-  const barnId = params.id;
+export default async function BarnLivestockPage({ params }: { params: Promise<{ id: string }> }) {
+  const barnId = (await params).id;
 
   const barn = await prisma.barn.findUnique({
     where: { id: barnId },

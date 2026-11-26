@@ -85,12 +85,12 @@ export default function EditVowPageClient({ vow, barns, livestockTypes }: EditVo
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                <div className="grid gap-2">
                   <Label htmlFor="donor-name">اسم الناذر</Label>
-                  <Input name="donorName" id="donor-name" defaultValue={vow.donorName} placeholder="e.g., يوسف نادر" required />
+                  <Input name="donorName" id="donor-name" defaultValue={vow.donorName} placeholder="مثال: يوسف نادر" required />
                    {updateState?.errors?.donorName && <p className="text-xs text-red-500">{updateState.errors.donorName[0]}</p>}
                 </div>
                  <div className="grid gap-2">
                   <Label htmlFor="receipt-id">رقم الإيصال</Label>
-                  <Input name="receiptId" id="receipt-id" defaultValue={vow.receiptId || ''} placeholder="e.g., 2024-00123" />
+                  <Input name="receiptId" id="receipt-id" defaultValue={vow.receiptId || ''} placeholder="مثال: 2024-00123" />
                 </div>
             </div>
 
@@ -112,7 +112,7 @@ export default function EditVowPageClient({ vow, barns, livestockTypes }: EditVo
               {registrationType === 'individual' && (
                 <div className="grid gap-2">
                   <Label htmlFor="tagId">الرقم التعريفي (إن وجد)</Label>
-                  <Input name="tagId" id="tagId" defaultValue={vow.livestock.tagId || ''} placeholder="e.g., COW-004" />
+                  <Input name="tagId" id="tagId" defaultValue={vow.livestock.tagId || ''} placeholder="مثال: COW-004" />
                    {updateState?.errors?.tagId && <p className="text-xs text-red-500">{updateState.errors.tagId[0]}</p>}
                 </div>
               )}
@@ -133,13 +133,13 @@ export default function EditVowPageClient({ vow, barns, livestockTypes }: EditVo
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="breed">السلالة</Label>
-                <Input name="breed" id="breed" defaultValue={vow.livestock.breed || ''} placeholder="e.g., هولشتاين, ساسو"/>
+                <Input name="breed" id="breed" defaultValue={vow.livestock.breed || ''} placeholder="مثال: هولشتاين, ساسو"/>
                  {updateState?.errors?.breed && <p className="text-xs text-red-500">{updateState.errors.breed[0]}</p>}
               </div>
               {registrationType === 'batch' && (
                  <div className="grid gap-2">
                     <Label htmlFor="quantity">الكمية</Label>
-                    <Input name="quantity" id="quantity" type="number" defaultValue={vow.livestock.quantity || ''} placeholder="e.g., 500" required/>
+                    <Input name="quantity" id="quantity" type="number" defaultValue={vow.livestock.quantity || ''} placeholder="مثال: 500" required/>
                      {updateState?.errors?.quantity && <p className="text-xs text-red-500">{updateState.errors.quantity[0]}</p>}
                 </div>
               )}
@@ -150,7 +150,7 @@ export default function EditVowPageClient({ vow, barns, livestockTypes }: EditVo
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="age">العمر عند الاستلام (أشهر)</Label>
-                <Input name="age" id="age" type="number" defaultValue={vow.livestock.age} placeholder="e.g., 18" required />
+                <Input name="age" id="age" type="number" defaultValue={vow.livestock.age} placeholder="مثال: 18" required />
                  {updateState?.errors?.age && <p className="text-xs text-red-500">{updateState.errors.age[0]}</p>}
               </div>
               <div className="grid gap-2">

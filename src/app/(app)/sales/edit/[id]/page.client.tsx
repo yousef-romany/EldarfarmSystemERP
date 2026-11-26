@@ -58,7 +58,7 @@ export default function EditSalePageClient({ sale, wallets }: EditSalePageProps)
     const [customerName, setCustomerName] = useState(sale.customerName);
     const [saleDate, setSaleDate] = useState(format(new Date(sale.saleDate), 'yyyy-MM-dd'));
     const [totalPrice, setTotalPrice] = useState(sale.totalPrice);
-    const [payments, setPayments] = useState<Partial<PaymentState[]>>(sale.payments.map(p => ({ id: p.id, walletId: p.walletId, amount: p.amount })));
+    const [payments, setPayments] = useState<Partial<PaymentState>[]>(sale.payments.map(p => ({ id: p.id, walletId: p.walletId, amount: p.amount })));
     
     // Use initialWeight for editing drafts
     const [weight, setWeight] = useState(sale.initialWeight || 0);

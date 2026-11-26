@@ -52,7 +52,7 @@ export default function EditContributionForm({ contribution, wallets }: EditCont
   const [description, setDescription] = useState(contribution.description);
   const [date, setDate] = useState(format(new Date(contribution.date), 'yyyy-MM-dd'));
   const [totalAmount, setTotalAmount] = useState(contribution.totalAmount);
-  const [payments, setPayments] = useState<Partial<PaymentState[]>>(contribution.payments.map(p => ({ id: p.id, walletId: p.walletId, amount: p.amount })));
+  const [payments, setPayments] = useState<Partial<PaymentState>[]>(contribution.payments.map(p => ({ id: p.id, walletId: p.walletId, amount: p.amount })));
   
   const totalPaid = payments.reduce((acc, p) => acc + (p?.amount || 0), 0);
   const remainingBalance = totalAmount - totalPaid;

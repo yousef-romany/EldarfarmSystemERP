@@ -5,7 +5,8 @@ import { notFound } from 'next/navigation';
 import { getExpenseById } from '@/lib/actions/expense.actions';
 import EditExpenseForm from './page.client';
 
-export default async function EditExpensePage({ params: { id } }: { params: { id: string } }) {
+export default async function EditExpensePage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   
   const [expenseData, walletsData] = await Promise.all([
     getExpenseById(id),

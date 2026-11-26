@@ -26,7 +26,7 @@ const vowSchema = z.object({
 });
 
 type VowState = {
-  errors?: z.ZodError<typeof vowSchema>['formErrors']['fieldErrors'];
+  errors?: z.inferFlattenedErrors<typeof vowSchema>['fieldErrors'];
   message?: string | null;
   success?: boolean;
 }
@@ -99,7 +99,7 @@ export async function createVow(prevState: VowState, formData: FormData): Promis
       // 4. Create Log entry
       await tx.log.create({
         data: {
-          userId: session.user.id,
+          userId: session.user!.id,
           action: 'CREATE',
           entityType: 'VOW',
           entityId: vow.id,
@@ -207,7 +207,7 @@ export async function updateVow(vowId: string, prevState: VowState, formData: Fo
             // Log the update
             await tx.log.create({
                 data: {
-                    userId: session.user.id,
+                    userId: session.user!.id,
                     action: 'UPDATE',
                     entityType: 'VOW',
                     entityId: vowId,
@@ -302,7 +302,7 @@ export async function deleteVow(id: string) {
             // 4. Log the deletion
             await tx.log.create({
                 data: {
-                    userId: session.user.id,
+                    userId: session.user!.id,
                     action: 'DELETE',
                     entityType: 'VOW',
                     entityId: id,

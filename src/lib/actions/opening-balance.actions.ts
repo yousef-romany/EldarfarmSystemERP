@@ -44,7 +44,7 @@ const openingBalanceSchema = z.object({
 
 
 type OpeningBalanceState = {
-  errors?: z.ZodError<typeof openingBalanceSchema>['formErrors']['fieldErrors'];
+  errors?: z.inferFlattenedErrors<typeof openingBalanceSchema>['fieldErrors'];
   message?: string | null;
   success?: boolean;
 }

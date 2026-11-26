@@ -78,7 +78,7 @@ export function SidebarNav() {
   const operationsItems = [
     { href: '/purchases', label: 'المشتريات', icon: ShoppingCart, permission: user?.permissions.purchases?.view },
     { href: '/vows', label: 'النذور الحية', icon: Gift, permission: user?.permissions.vows?.view },
-    { href: '/contributions', label: 'نذر حى نقدى', icon: Coins, permission: user?.permissions.contributions?.view },
+    { href: '/contributions', label: 'النذور النقدية', icon: Coins, permission: user?.permissions.contributions?.view },
     { href: '/expenses', label: 'المصروفات', icon: ClipboardList, permission: user?.permissions.expenses?.view },
     { href: '/wallets', label: 'المحافظ', icon: Wallet, permission: user?.permissions.wallets?.view },
   ];
@@ -94,6 +94,13 @@ export function SidebarNav() {
       { href: '/reports/available', label: 'المواشي المتاحة', icon: FileSpreadsheet, permission: user?.permissions.reports?.view },
       { href: '/reports/bookings', label: 'تقارير الحجوزات', icon: FileSpreadsheet, permission: user?.permissions.reports?.view },
   ]
+
+  // Highlight only the most specific matching link (e.g. /sales/pos should not also highlight /sales).
+  const allHrefs = [...managementItems, ...operationsItems, ...salesItems, ...financialReportsItems, ...livestockReportsItems].map(i => i.href);
+  const activeHref = allHrefs
+    .filter(href => pathname === href || pathname.startsWith(href + '/'))
+    .sort((a, b) => b.length - a.length)[0];
+  const isItemActive = (href: string) => href === activeHref;
 
   const managementVisible = managementItems.some(item => item.permission);
   const operationsVisible = operationsItems.some(item => item.permission);
@@ -128,7 +135,7 @@ export function SidebarNav() {
                       {managementItems.map((item) => item.permission && (
                           <SidebarMenuSubItem key={item.href}>
                               <Link href={item.href}>
-                                  <SidebarMenuSubButton asChild isActive={pathname.startsWith(item.href)} tooltip={item.label}>
+                                  <SidebarMenuSubButton asChild isActive={isItemActive(item.href)} tooltip={item.label}>
                                       <div>
                                           <item.icon />
                                           <span>{item.label}</span>
@@ -157,7 +164,7 @@ export function SidebarNav() {
                       {operationsItems.map((item) => item.permission && (
                           <SidebarMenuSubItem key={item.href}>
                               <Link href={item.href}>
-                                  <SidebarMenuSubButton asChild isActive={pathname.startsWith(item.href)} tooltip={item.label}>
+                                  <SidebarMenuSubButton asChild isActive={isItemActive(item.href)} tooltip={item.label}>
                                       <div>
                                           <item.icon />
                                           <span>{item.label}</span>
@@ -186,7 +193,7 @@ export function SidebarNav() {
                       {salesItems.map((item) => item.permission && (
                           <SidebarMenuSubItem key={item.href}>
                               <Link href={item.href}>
-                                  <SidebarMenuSubButton asChild isActive={pathname.startsWith(item.href)} tooltip={item.label}>
+                                  <SidebarMenuSubButton asChild isActive={isItemActive(item.href)} tooltip={item.label}>
                                       <div>
                                           <item.icon />
                                           <span>{item.label}</span>
@@ -215,7 +222,7 @@ export function SidebarNav() {
                       {financialReportsItems.map((item) => item.permission && (
                           <SidebarMenuSubItem key={item.href}>
                               <Link href={item.href}>
-                                  <SidebarMenuSubButton asChild isActive={pathname.startsWith(item.href)} tooltip={item.label}>
+                                  <SidebarMenuSubButton asChild isActive={isItemActive(item.href)} tooltip={item.label}>
                                       <div>
                                           <item.icon />
                                           <span>{item.label}</span>
@@ -227,7 +234,7 @@ export function SidebarNav() {
                       {livestockReportsItems.map((item) => item.permission && (
                           <SidebarMenuSubItem key={item.href}>
                               <Link href={item.href}>
-                                  <SidebarMenuSubButton asChild isActive={pathname.startsWith(item.href)} tooltip={item.label}>
+                                  <SidebarMenuSubButton asChild isActive={isItemActive(item.href)} tooltip={item.label}>
                                       <div>
                                           <item.icon />
                                           <span>{item.label}</span>

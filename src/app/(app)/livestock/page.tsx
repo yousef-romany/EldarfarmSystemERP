@@ -20,6 +20,7 @@ export default async function LivestockPage() {
         include: {
             livestockType: true,
             barn: true,
+            vows: { select: { id: true } },
         },
         orderBy: {
             createdAt: 'desc',

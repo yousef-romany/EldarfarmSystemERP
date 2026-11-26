@@ -40,7 +40,14 @@ export default function VowsClientPage({ vows }: { vows: VowWithDetails[] }) {
   };
   
   const handleDelete = async (id: string) => {
-    const result = await deleteVow(id);
+    let result: Awaited<ReturnType<typeof deleteVow>>;
+    try {
+      result = await deleteVow(id);
+    } catch (error) {
+      console.error(error);
+      toast({ title: 'خطأ', description: 'حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.', variant: 'destructive' });
+      return;
+    }
     if (result.success) {
       toast({
         title: "نجاح",

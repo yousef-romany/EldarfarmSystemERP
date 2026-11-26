@@ -19,7 +19,7 @@ type LivestockTypeState = {
   success?: boolean;
 }
 
-export async function createLivestockType(prevState: LivestockTypeState, formData: FormData) {
+export async function createLivestockType(prevState: LivestockTypeState, formData: FormData): Promise<LivestockTypeState> {
   const session = await getSession();
   if (!session.isLoggedIn || !session.user) {
     redirect('/login');
@@ -69,7 +69,7 @@ export async function createLivestockType(prevState: LivestockTypeState, formDat
 }
 
 
-export async function updateLivestockType(id: string, prevState: LivestockTypeState, formData: FormData) {
+export async function updateLivestockType(id: string, prevState: LivestockTypeState, formData: FormData): Promise<LivestockTypeState> {
     const session = await getSession();
     if (!session.isLoggedIn || !session.user) {
         redirect('/login');

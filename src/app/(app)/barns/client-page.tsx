@@ -86,7 +86,14 @@ export function BarnsClient({ barns }: { barns: Barn[] }) {
   };
   
   const handleDeleteClick = async (id: string) => {
-    const result = await deleteBarn(id);
+    let result: Awaited<ReturnType<typeof deleteBarn>>;
+    try {
+      result = await deleteBarn(id);
+    } catch (error) {
+      console.error(error);
+      toast({ title: 'خطأ', description: 'حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.', variant: 'destructive' });
+      return;
+    }
      if (result?.success) {
       toast({
         title: 'نجاح',
@@ -226,14 +233,14 @@ export function BarnsClient({ barns }: { barns: Barn[] }) {
                         <Label htmlFor="barn-name" className="text-right">
                             اسم العنبر
                         </Label>
-                        <Input id="barn-name" name="name" placeholder="e.g., عنبر التسمين الغربي" className="col-span-3" />
+                        <Input id="barn-name" name="name" placeholder="مثال: عنبر التسمين الغربي" className="col-span-3" />
                     </div>
                     {createState?.errors?.name && <p className="col-span-4 text-xs text-red-500">{createState.errors.name[0]}</p>}
                     <div className="grid grid-cols-4 items-center gap-4">
                         <Label htmlFor="barn-capacity" className="text-right">
                             السعة (رأس)
                         </Label>
-                        <Input id="barn-capacity" name="capacity" type="number" placeholder="e.g., 100" className="col-span-3" />
+                        <Input id="barn-capacity" name="capacity" type="number" placeholder="مثال: 100" className="col-span-3" />
                     </div>
                      {createState?.errors?.capacity && <p className="col-span-4 text-xs text-red-500">{createState.errors.capacity[0]}</p>}
                 </div>
